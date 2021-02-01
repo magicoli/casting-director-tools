@@ -34,8 +34,5 @@ No.
 
 == Changelog ==
 
-= 1.0 =
-* Duh. There's no v1.0 as for now
-
 = 0.1.2 =
 * still useless, but basic settings framework is there
