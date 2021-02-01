@@ -8,14 +8,14 @@
  * Author URI:      https://magiiic.com/
  * Text Domain:     casting-director-tools
  * Domain Path:     /languages
- * Version:         0.1.2.1
+ * Version:         0.1.2.2
  *
  * @package         Casting_Director_Tools
  *
  * Icon1x: https://git.magiiic.com/wordpress/casting-director-tools/-/raw/master/assets/icon-128x128.png
  * Icon2x: https://git.magiiic.com/wordpress/casting-director-tools/-/raw/master/assets/icon-256x256.png
- * BannerHigh: https://git.magiiic.com/wordpress/casting-director-tools/-/raw/master/assets/banner-1544x500.png
- * BannerLow: https://git.magiiic.com/wordpress/casting-director-tools/-/raw/master/assets/banner-722x250.png
+ * BannerHigh: https://git.magiiic.com/wordpress/magiiic-addictions/-/raw/master/assets/banner-1544x500.png
+ * BannerLow: https://git.magiiic.com/wordpress/magiiic-addictions/-/raw/master/assets/banner-722x250.png
  */
 
 // If this file is called directly, abort.
