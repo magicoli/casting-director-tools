@@ -16,13 +16,13 @@
 // If this file is called directly, abort.
 if ( ! defined( 'WPINC' ) ) die;
 
-// if (!defined('PLUGIN_NAME')) define('PLUGIN_NAME', 'Casting Director Tools');
-// if (!defined('PLUGIN_SLUG')) define('PLUGIN_SLUG', 'casting-director-tools');
-//
-// if(is_admin()) {
-//   require_once __DIR__ . '/admin/settings.php';
-//   // require_once __DIR__ . '/admin/wp-dependencies.php';
-// }
+if (!defined('PLUGIN_NAME')) define('PLUGIN_NAME', 'Casting Director Tools');
+if (!defined('PLUGIN_SLUG')) define('PLUGIN_SLUG', 'casting-director-tools');
+
+if(is_admin()) {
+  require_once __DIR__ . '/admin/init.php';
+  // require_once __DIR__ . '/admin/wp-dependencies.php';
+}
 
 /** Enable plugin updates with license check **/
 require_once plugin_dir_path( __FILE__ ) . 'lib/wp-package-updater/class-wp-package-updater.php';
