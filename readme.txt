@@ -34,5 +34,8 @@ No.
 
 == Changelog ==
 
+= 0.1.3 =
+* not any better, but now visible to users with list_users perms
+
 = 0.1.2 =
 * still useless, but basic settings framework is there

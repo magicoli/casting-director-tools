@@ -17,7 +17,7 @@ function casting_director_tools_register_settings_pages() {
   add_menu_page(
     'Casting Director Tools', // page title
     'Casting Director', // menu title
-    'manage_options', // capability
+    'list_users', // capability
     'casting-director-tools', // slug
     'casting_director_tools_display_settings_page', // callable function
     // plugin_dir_path(__FILE__) . 'options.php', // slug
@@ -28,7 +28,7 @@ function casting_director_tools_register_settings_pages() {
   add_submenu_page('casting-director-tools',
     __('Casting Director Tools Status', "casting-director-tools"),
     __('Status'),
-    'manage_options',
+    'list_users',
     'casting-director-tools',
     'casting_director_tools_display_settings_page');
 }
