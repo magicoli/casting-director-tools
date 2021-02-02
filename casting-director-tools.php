@@ -12,10 +12,10 @@
  *
  * @package         Casting_Director_Tools
  *
- * Icon1x: https://git.magiiic.com/wordpress/magiiic-addictions/-/raw/master/assets/hammer-128x128.jpg
- * Icon2x: https://git.magiiic.com/wordpress/magiiic-addictions/-/raw/master/assets/hammer-256x256.jpg
- * BannerHigh: https://git.magiiic.com/wordpress/magiiic-addictions/-/raw/master/assets/hammer-1544x500.jpg
- * BannerLow: https://git.magiiic.com/wordpress/magiiic-addictions/-/raw/master/assets/hammer-772x250.jpg
+ * Icon1x: https://magiiic.com/assets/casting-director-tools/icon-128x128.png
+ * Icon2x: https://magiiic.com/assets/casting-director-tools/icon-256x256.png
+ * BannerHigh: https://magiiic.com/assets/casting-director-tools/banner-1544x500.jpg
+ * BannerLow: https://magiiic.com/assets/casting-director-tools/banner-772x250.jpg
  */
 
 // If this file is called directly, abort.

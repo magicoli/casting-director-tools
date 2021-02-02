@@ -22,7 +22,7 @@ function casting_director_tools_register_settings_pages() {
     'casting_director_tools_display_settings_page', // callable function
     // plugin_dir_path(__FILE__) . 'options.php', // slug
     // null,	// callable function
-    plugin_dir_url(__FILE__) . '../assets/icon-24x24-grey.png', // icon url
+    plugin_dir_url(__FILE__) . '../assets/icon-24x24.png', // icon url
     2 // position
   );
   add_submenu_page('casting-director-tools',
