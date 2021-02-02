@@ -8,14 +8,14 @@
  * Author URI:      https://magiiic.com/
  * Text Domain:     casting-director-tools
  * Domain Path:     /languages
- * Version:         0.1.3
+ * Version:         0.1.3.1
  *
  * @package         Casting_Director_Tools
  *
- * Icon1x: https://git.magiiic.com/wordpress/magiiic-addictions/-/raw/master/assets/hammer-128x128.png
- * Icon2x: https://git.magiiic.com/wordpress/magiiic-addictions/-/raw/master/assets/hammer-256x256.png
- * BannerHigh: https://git.magiiic.com/wordpress/magiiic-addictions/-/raw/master/assets/hammer-1544x500.png
- * BannerLow: https://git.magiiic.com/wordpress/magiiic-addictions/-/raw/master/assets/hammer-772x250.png
+ * Icon1x: https://git.magiiic.com/wordpress/magiiic-addictions/-/raw/master/assets/hammer-128x128.jpg
+ * Icon2x: https://git.magiiic.com/wordpress/magiiic-addictions/-/raw/master/assets/hammer-256x256.jpg
+ * BannerHigh: https://git.magiiic.com/wordpress/magiiic-addictions/-/raw/master/assets/hammer-1544x500.jpg
+ * BannerLow: https://git.magiiic.com/wordpress/magiiic-addictions/-/raw/master/assets/hammer-772x250.jpg
  */
 
 // If this file is called directly, abort.
