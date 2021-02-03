@@ -7,7 +7,7 @@
 		<table class=form-table>
 <?php
 			foreach ($CastingDirectorOptions as $category => $options) {
-				do_settings_sections( 'casting_director_tools_sections' );
+				do_settings_sections( 'cdt_sections' );
 ?>
       <!-- Menu Categories section -->
 <?php		if($category!='default') { ?>
@@ -19,24 +19,38 @@
 				foreach ($options as $option => $args) {
 					$before="";
 					$after="";
-					// $type=($args['type']=='boolean') ? 'checkbox' : $args['type'];
+					// $type=($type=='boolean') ? 'checkbox' : $type;
 					$default=$args['default'];
 					$name=$args['name'];
 					$checked=get_option($option) ? "checked" : "";
 					$value=get_option($option);
 					$value=$value ? $value : $default;
 					$label="<label for='$option'>" . __("$name") . "</label>";
-					if($type=="boolean") {
-						$input="<input type='$type' class=regular-text id='$option' name='$option' $checked/>";
-						$after=$label;
-					} else {
-						$input="<input type='$type' class=regular-text id='$option' name='$option' value='$value' $checked/>";
-						$before=$label;
+					$type=$args['type'];
+					$description=($args['description']) ? "<div class=description>{$args['description']}</div>" : "";
+					switch ($type) {
+						case 'boolean':
+							$type='checkbox';
+							$input="<input id='$option' name='$option' type='$type' $checked/>";
+							$after=$label;
+							break;
+
+						case 'string';
+						case '';
+						case NULL;
+							$type='text';
+						default:
+							$input="<input id='$option' name='$option' type='$type' class=regular-text value='$value' $checked/>";
+							$before=$label;
+							break;
 					}
 					echo "
 					<tr valign='top'>
 						<th scope='row'>$before</th>
-						<td>$input $after</td>
+						<td>
+						$input$after
+						$description
+						</td>
 					</tr>";
  				};
 			};

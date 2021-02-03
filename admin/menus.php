@@ -9,9 +9,9 @@
 if ( ! defined( 'WPINC' ) ) die;
 
 global $CastingDirectorOptions;
-function casting_director_tools_register_settings_pages() {
+function cdt_register_settings_pages() {
   // default Settings submenu
-  // add_options_page(PLUGIN_NAME, PLUGIN_NAME, 'manage_options', PLUGIN_SLUG, 'casting_director_tools_display_settings_page');
+  // add_options_page(PLUGIN_NAME, PLUGIN_NAME, 'manage_options', PLUGIN_SLUG, 'cdt_display_settings_page');
 
   // Own menu
   add_menu_page(
@@ -19,23 +19,36 @@ function casting_director_tools_register_settings_pages() {
     'Casting Director', // menu title
     'list_users', // capability
     'casting-director-tools', // slug
-    'casting_director_tools_display_settings_page', // callable function
+    'cdt_display_talents_page', // callable function
     // plugin_dir_path(__FILE__) . 'options.php', // slug
     // null,	// callable function
     plugin_dir_url(__FILE__) . '../assets/icon-24x24.png', // icon url
     2 // position
   );
-  add_submenu_page('casting-director-tools',
-    __('Casting Director Tools Status', "casting-director-tools"),
-    __('Settings'),
-    'list_users',
+  add_submenu_page(
+    'casting-director-tools',  // parent_slug
+    __('Casting Director Tools Status', "casting-director-tools"), // $page_title
+    __('Settings'), // menu_title
+    'list_users', // capability
+    'casting-director-tools', // menu_slug
+    'cdt_display_settings_page', // callable function
+  );
+  add_submenu_page(
     'casting-director-tools',
-    'casting_director_tools_display_settings_page');
-  add_submenu_page('casting-director-tools',
-    __('Export talents', "casting-director-tools"),
-    __('Export talents'),
+    __('Talents', "casting-director-tools"),
+    __('Talents'),
     'list_users',
-    'casting-director-tools-export',
-    'casting_director_tools_display_export_page');
+    'casting-director-tools-talents',
+    'cdt_display_talents_page',
+  );
+  // add_submenu_page(
+  //   '', // parent_slug
+  //   '', // $page_title
+  //   '', // menu_title
+  //   '', // capability
+  //   '', // menu_slug
+  //   '', // callable function
+  //   '', // position
+  // );
 }
-add_action('admin_menu', 'casting_director_tools_register_settings_pages');
+add_action('admin_menu', 'cdt_register_settings_pages');

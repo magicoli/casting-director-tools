@@ -31,7 +31,7 @@ if(is_admin()) {
 
 /** Enable plugin updates, un comment "// true" line for license check **/
 require_once plugin_dir_path( __FILE__ ) . 'lib/wp-package-updater/class-wp-package-updater.php';
-$casting_director_tools_updater = new WP_Package_Updater(
+$cdt_updater = new WP_Package_Updater(
 	'https://magiiic.com',
 	wp_normalize_path( __FILE__ ),
 	wp_normalize_path( plugin_dir_path( __FILE__ ) ),

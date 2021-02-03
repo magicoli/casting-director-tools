@@ -8,14 +8,14 @@
 
 if ( ! defined( 'WPINC' ) ) die;
 
-function casting_director_tools_register_settings() {
-  casting_director_tools_add_option( 'casting_director_tools_licence_key', "", array('name' => 'Licence key'));
-  // casting_director_tools_add_option( 'woocommerce_checkout_simplify', false, array('name' => 'Remove address from checkout form', 'type' => 'boolean', 'category' => 'WooCommerce'));
-  // casting_director_tools_add_option( 'woocommerce_extra_body_classes', false, array('name' => 'Add WooCommerce body classes', 'type' => 'boolean', 'category' => 'WooCommerce'));
+function cdt_register_settings() {
+  cdt_settings_add_option( 'cdt_licence_key', "", array('name' => 'Licence key'));
+  cdt_settings_add_option( 'cdt_token', "", array('name' => 'Token', type=>'password', 'description' => 'Choose a random string, for automated exports without authentication. If changed, the url of the exports may have to be updated in existing automations.'));
+  cdt_settings_add_option( 'cdt_coffee', "", array('name' => 'Make coffee after login', type=>'boolean'));
 }
-add_action( 'admin_init', 'casting_director_tools_register_settings' );
+add_action( 'admin_init', 'cdt_register_settings' );
 
-function casting_director_tools_display_settings_page()
+function cdt_display_settings_page()
 {
   global $CastingDirectorOptions;
 	if ( ! current_user_can( 'manage_options' ) ) {
@@ -24,7 +24,7 @@ function casting_director_tools_display_settings_page()
 	require(plugin_dir_path(__FILE__) . 'inc/settings-page.php');
 }
 
-function casting_director_tools_settings_link( $links ) {
+function cdt_settings_link( $links ) {
 	// Build and escape the URL.
 	$url = esc_url( add_query_arg(
 		'page',
@@ -39,10 +39,10 @@ function casting_director_tools_settings_link( $links ) {
 		$settings_link
 	);
 	return $links;
-} //end casting_director_tools_settings_link()
-add_filter( 'plugin_action_links_casting-director-tools/casting-director-tools.php', 'casting_director_tools_settings_link' );
+} //end cdt_settings_link()
+add_filter( 'plugin_action_links_casting-director-tools/casting-director-tools.php', 'cdt_settings_link' );
 
-function casting_director_tools_add_option($option, $default=NULL, $args) {
+function cdt_settings_add_option($option, $default=NULL, $args) {
     global $CastingDirectorOptions;
     if(empty($option)) return;
 

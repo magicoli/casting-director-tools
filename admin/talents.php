@@ -9,7 +9,7 @@
  * @Package: Casting Director Tools
  */
 
-function casting_director_tools_display_export_page()
+function casting_director_tools_display_talents_page()
 {
   global $CastingDirectorOptions;
 	if ( ! current_user_can( 'manage_options' ) ) {
@@ -19,7 +19,7 @@ function casting_director_tools_display_export_page()
 }
 
 add_action('admin_init', function () {
-    if ($_GET['export'] ?? 0 && $_GET['page'] == 'casting-director-tools-export') {
+    if ($_GET['export'] ?? 0 && $_GET['page'] == 'casting-director-tools-talents') {
         require(plugin_dir_path(__FILE__) . 'inc/export-download.php');
     }
 });
@@ -28,7 +28,7 @@ add_action('admin_init', function () {
 // 	// Build and escape the URL.
 // 	$url = esc_url( add_query_arg(
 // 		'page',
-// 		'casting-director-tools-export',
+// 		'casting-director-tools-talents',
 // 		get_admin_url() . 'options-general.php'
 // 	) );
 // 	// Create the link.
@@ -40,4 +40,4 @@ add_action('admin_init', function () {
 // 	);
 // 	return $links;
 // } //end casting_director_tools_export_link()
-// add_filter( 'plugin_action_links_casting-director-tools/casting-director-tools-export.php', 'casting_director_tools_export_link' );
+// add_filter( 'plugin_action_links_casting-director-tools/casting-director-tools-talents.php', 'casting_director_tools_export_link' );

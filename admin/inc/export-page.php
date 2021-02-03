@@ -11,7 +11,7 @@
 <?php
 foreach (['user'] as $k => $v) {
   $url = esc_url( add_query_arg(
-		'page','casting-director-tools-export',
+		'page','casting-director-tools-talents',
     // 'export',$v,
 		get_admin_url() . "admin.php"
 	) );
