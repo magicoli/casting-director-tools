@@ -27,9 +27,15 @@ function casting_director_tools_register_settings_pages() {
   );
   add_submenu_page('casting-director-tools',
     __('Casting Director Tools Status', "casting-director-tools"),
-    __('Status'),
+    __('Settings'),
     'list_users',
     'casting-director-tools',
     'casting_director_tools_display_settings_page');
+  add_submenu_page('casting-director-tools',
+    __('Export talents', "casting-director-tools"),
+    __('Export talents'),
+    'list_users',
+    'casting-director-tools-export',
+    'casting_director_tools_display_export_page');
 }
 add_action('admin_menu', 'casting_director_tools_register_settings_pages');
