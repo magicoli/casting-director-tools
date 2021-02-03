@@ -30,10 +30,6 @@ anything usefull. But it's about to change.
 
 No. Well, somewhat.
 
-== Screenshots ==
-
-1. Settings
-
 == Changelog ==
 
 = 0.2 =
