@@ -9,11 +9,11 @@ Stable tag: master
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-A small collection of tools for casting directors
+A small tools collection for casting directors
 
 == Description ==
 
-A small collection of tools for casting directors. So small that it doesn't do
+A small tools collection for casting directors. So small that it doesn't do
 anything usefull. But it's about to change.
 
 = Features =
@@ -21,7 +21,8 @@ anything usefull. But it's about to change.
 
 == Installation ==
 
-1. Unzip and place `casting-director-tools` folder in the `/wp-content/plugins/` directory
+1. Unzip and place `casting-director-tools` folder in wp-content/plugins/
+   directory
 2. Activate the plugin through the 'Plugins' menu in WordPress
 
 == Frequently Asked Questions ==
@@ -31,6 +32,13 @@ anything usefull. But it's about to change.
 No. Well, somewhat.
 
 == Changelog ==
+
+= 0.2.2 =
+* renamed export page as talent
+* shortened some functions name as cdt_* instead of casting_director_tools_*
+* cleaner options html
+* added options 'password' type
+* fix options 'checkbox' type and 'string' (text) type
 
 = 0.2 =
 * Talent export functional from admin pages

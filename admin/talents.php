@@ -9,7 +9,7 @@
  * @Package: Casting Director Tools
  */
 
-function casting_director_tools_display_talents_page()
+function cdt_display_talents_page()
 {
   global $CastingDirectorOptions;
 	if ( ! current_user_can( 'manage_options' ) ) {
@@ -24,7 +24,7 @@ add_action('admin_init', function () {
     }
 });
 //
-// function casting_director_tools_export_link( $links ) {
+// function cdt_export_link( $links ) {
 // 	// Build and escape the URL.
 // 	$url = esc_url( add_query_arg(
 // 		'page',
@@ -39,5 +39,5 @@ add_action('admin_init', function () {
 // 		$settings_link
 // 	);
 // 	return $links;
-// } //end casting_director_tools_export_link()
-// add_filter( 'plugin_action_links_casting-director-tools/casting-director-tools-talents.php', 'casting_director_tools_export_link' );
+// } //end cdt_export_link()
+// add_filter( 'plugin_action_links_casting-director-tools/casting-director-tools-talents.php', 'cdt_export_link' );

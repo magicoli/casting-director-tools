@@ -25,14 +25,23 @@
 					$checked=get_option($option) ? "checked" : "";
 					$value=get_option($option);
 					$value=$value ? $value : $default;
-					$label="<label for='$option'>" . __("$name") . "</label>";
+					$label=($args['label']) ? $args['label'] : $name;
+					$label="<label for='$option'>" . __("$label") . "</label>";
 					$type=$args['type'];
-					$description=($args['description']) ? "<div class=description>{$args['description']}</div>" : "";
+					$description=($args['description']) ? "<p id='$option-description' class=description>{$args['description']}</p>" : "";
 					switch ($type) {
 						case 'boolean':
 							$type='checkbox';
+							if($args['label']) {
+								$before=$name;
+								$after=$label;
+							} else {
+								unset($before);
+								$after=$label;
+							}
+							// $before=$name;
 							$input="<input id='$option' name='$option' type='$type' $checked/>";
-							$after=$label;
+							// $after=$label;
 							break;
 
 						case 'string';
