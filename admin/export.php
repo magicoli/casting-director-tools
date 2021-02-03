@@ -18,11 +18,11 @@ function casting_director_tools_display_export_page()
 	require(plugin_dir_path(__FILE__) . 'inc/export-page.php');
 }
 
-// add_action('admin_init', function () {
-//     if ($_GET['export'] ?? 0) {
-//         require(plugin_dir_path(__FILE__) . 'inc/export-download.php');
-//     }
-// });
+add_action('admin_init', function () {
+    if ($_GET['export'] ?? 0 && $_GET['page'] == 'casting-director-tools-export') {
+        require(plugin_dir_path(__FILE__) . 'inc/export-download.php');
+    }
+});
 //
 // function casting_director_tools_export_link( $links ) {
 // 	// Build and escape the URL.

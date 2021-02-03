@@ -1,38 +1,16 @@
 <?php
-
 global $wpdb;
-// $suffix = time() . rand() . rand();
-// $tempTable = 'temp_cdt_export_' . $suffix;
-// $wpdb->query('drop table if exists ' . $tempTable);
-// $wpdb->query("create temporary table {$tempTable}(id bigint unsigned not null primary key, meta_value longtext)");
-// $type = $_GET['export'];
-// $baseTable = $wpdb->prefix . $type . 's';
-// $table = $wpdb->prefix . $type . 'meta_flat';
-// $wpdb->query('drop table if exists ' . $table);
-// $wpdb->query("create table {$table} like {$baseTable}");
-// $wpdb->query("insert into {$table} select * from {$baseTable}");
-// $query = "select meta_key from {$wpdb->prefix}{$type}meta group by meta_key";
-//
-// foreach ($wpdb->get_results($query) as $k1 => $v1) {
-//     $column = $wpdb->_real_escape($v1->meta_key);
-//     $column = str_replace('-', '_', $column);
-//     $wpdb->query("alter table {$table} add column {$column} longtext");
-//     $wpdb->query('truncate ' . $tempTable);
-//     $wpdb->query("insert into {$tempTable} select {$type}_id, group_concat(meta_value) from {$wpdb->prefix}{$type}meta where meta_key = '{$column}' group by {$type}_id, meta_key");
-//     $wpdb->query("update {$table} f inner join {$tempTable} t on f.{$type}_id = t.id set {$column} = t.meta_value");
-// }
 
 $path = wp_upload_dir();
 $dir = $path['path'];
-
 
 $source = $dir . "/{$type}_{$suffix}.csv";
 $fp = fopen($source, 'w');
 
 $args = array(
   'role_in'    => array('members','um_member','um_expired_member','free-member','subscriber','customer'),
-  'orderby' => array('user_nicename'),
-  'order'   => 'ASC',
+  'orderby' => array('ID'),
+  'order'   => 'DESC',
 );
 $query="select um_key from {$wpdb->prefix}um_metadata group by um_key order by um_key";
 $results = $wpdb->get_results("$query");
@@ -83,11 +61,11 @@ $um_keys=array(
   // 'Bio', // 1
   // 'CV', // 480
   // 'profile_photo', // 3
-  'photos', // 728
-  'photos_17', // 679
-  'photos_17_18', // 617
-  'photos_17_18_19', // 511
-  'photos_17_18_19_20', // 423
+  // 'photos', // 728
+  // 'photos_17', // 679
+  // 'photos_17_18', // 617
+  // 'photos_17_18_19', // 511
+  // 'photos_17_18_19_20', // 423
 
   // 'Cicatrices', // 4
   // 'confection', // 70
@@ -116,12 +94,11 @@ $um_keys=array(
 // $users = $membersquery->get_results();
 $users = get_users( $args );
 
-// echo '<ul>';
 $i=0;
 foreach ( $users as $user ) {
   // fputcsv($fp, array_keys($user));
   // print_r($user);
-  // $meta = get_user_meta($user->ID);
+  $meta = get_user_meta($user->ID);
   $row=array(
     'ID' => $user->ID,
     'user_email' => $user->user_email,
@@ -147,16 +124,14 @@ foreach ( $users as $user ) {
   foreach($um_keys as $key) {
     $string=$results[$key]->um_value;
     if (is_array(unserialize($string))) {
-      $array=unserialize($string);
-      $value=implode(",", $array);
+      $value=implode(",", unserialize($string));
     } else {
       $value=$string;
     }
     $row[$key] = $value;
   }
+
   // print_r($row);
-  // echo "UM\n";
-  // print_r($um);
   if($i==0) fputcsv($fp, array_keys($row));
   fputcsv($fp, $row);
   $i++;

@@ -16,6 +16,8 @@ A small collection of tools for casting directors
 A small collection of tools for casting directors. So small that it doesn't do
 anything usefull. But it's about to change.
 
+= Features =
+* Export users as csv
 
 == Installation ==
 
@@ -26,7 +28,7 @@ anything usefull. But it's about to change.
 
 = Is it ready? =
 
-No.
+No. Well, somewhat.
 
 == Screenshots ==
 
@@ -34,8 +36,5 @@ No.
 
 == Changelog ==
 
-= 0.1.3 =
-* not any better, but now visible to users with list_users perms
-
-= 0.1.2 =
-* still useless, but basic settings framework is there
+= 0.2 =
+* Talent export functional from admin pages

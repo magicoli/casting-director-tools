@@ -25,18 +25,15 @@ foreach (['user'] as $k => $v) {
     <!-- <p> -->
       <a class="cdt-export-link" target="_blank" href="<?=$url?>">
           <!-- "<?php  ?>"> -->
-            <button>Download <?=$v?>s</button>
+            <button>Download talents</button>
         </a>
     <!-- </p> -->
-    <script type="text/javascript">
+    <!-- <script type="text/javascript">
         jQuery('.cdt-export-link').off().on('click', function(e) {
             if (!confirm('Generating and downloading meta data can negatively impact system performance. Are you sure you want to continue?')) {
                 e.preventDefault();
             }
         });
-    </script>
-<?php
-// endforeach
-}
-?>
+    </script> -->
+<?php } // endforeach ?>
 </div>
