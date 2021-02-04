@@ -22,14 +22,15 @@ $um_keys=array(
   'nickname', // 1121
   'first_name', // 711
   'last_name', // 1041
+  'phone_number', // 765
+  // 'mobile_number', // 5
+  // 'numtel', // 4
   'birth_date', // 612
+
   'country', // 14
   'country_21', // 65
   'region', // 4
 
-  'mobile_number', // 5
-  'numtel', // 4
-  'phone_number', // 765
 
   'langue', // 4
   'langue_16', // 27
@@ -101,21 +102,27 @@ foreach ( $users as $user ) {
   $meta = get_user_meta($user->ID);
   $row=array(
     'ID' => $user->ID,
-    'user_email' => $user->user_email,
     'first_name' => $meta['first_name'][0],
     'last_name' => $meta['last_name'][0],
-    // 'user_activation_key' => $user->user_activation_key,
-    // 'locale' => $meta['locale'][0],
-    // 'user_status' => $user->user_status,
-    // 'display_name' => $user->display_name,
-    // 'description' => $meta['description'][0],
-    'user_login' => $user->user_login,
-    'nickname' => $meta['nickname'][0],
-    // 'user_pass' => $user->user_pass,
+    'birth_date' => '', // 612
+    'user_email' => $user->user_email,
+    'phone_number' => '', // 765
+    // 'mobile_number', // 5
+    // 'numtel', // 4
+
+    'profile' => get_author_posts_url( $user->ID, $user->user_nicename ),
     'user_nicename' => $user->user_nicename,
     'website' => $user->user_url,
+    // 'age' => '', // 612
+    // 'display_name' => $user->display_name,
+    // 'description' => $meta['description'][0],
+    // 'user_pass' => $user->user_pass,
+    // 'user_login' => $user->user_login,
+    // 'nickname' => $meta['nickname'][0],
     'user_registered' => $user->user_registered,
-    'profile' => get_author_posts_url( $user->ID, $user->user_nicename ),
+    // 'locale' => $meta['locale'][0],
+    // 'user_status' => $user->user_status,
+    // 'user_activation_key' => $user->user_activation_key,
     // 'query' => $query,
   );
   $query = "select um_key, um_value FROM {$wpdb->prefix}um_metadata WHERE user_id=" . $user->ID . ";";
@@ -128,6 +135,22 @@ foreach ( $users as $user ) {
     } else {
       $value=$string;
     }
+    switch ($key) {
+      case 'phone_number':
+      case 'mobile_number':
+      case 'numtel':
+      $value=($value) ? "$value " : "";
+      break;
+
+      case 'birth_date':
+      $value=preg_replace(':(\d{4})/(\d{2})/(\d{2}):', '${3}/${2}/${1}', $value);
+
+      default:
+      // code...
+      break;
+      $row[$key] = $value;
+    }
+
     $row[$key] = $value;
   }
 
