@@ -9,14 +9,19 @@
 if ( ! defined( 'WPINC' ) ) die;
 
 function cdt_register_settings() {
+  if ( ! current_user_can( 'manage_options' ) ) {
+    $readonly=true;
+  }
   cdt_settings_add_option( 'cdt_licence_key', "", array(
     'name' => __('Licence key'),
     'description' => __('Licence key will unlock automatic updates and future features.'),
+    'readonly' => $readonly,
   ));
   cdt_settings_add_option( 'cdt_token', "", array(
     'name' => __('Token'),
     // 'type'=>'password',
     'description' => __('Random string, used to authenticate passwordless exports. If changed, any existing automation must be reconfigured with the new download url.'),
+    'readonly' => $readonly,
   ));
   cdt_settings_add_option( 'cdt_export_url', "", array(
     'name' => __('Download url'),
@@ -27,6 +32,7 @@ function cdt_register_settings() {
     'name' => __('Make coffee after login'),
     // 'label' => __('Yes'),
     'type'=>'boolean',
+    'readonly' => $readonly,
   ));
 }
 add_action( 'admin_init', 'cdt_register_settings' );
@@ -34,9 +40,9 @@ add_action( 'admin_init', 'cdt_register_settings' );
 function cdt_display_settings_page()
 {
   global $CastingDirectorOptions;
-	if ( ! current_user_can( 'manage_options' ) ) {
-			return;
-	}
+	// if ( ! current_user_can( 'manage_options' ) ) {
+	// 		return;
+	// }
 	require(plugin_dir_path(__FILE__) . 'inc/settings-page.php');
 }
 

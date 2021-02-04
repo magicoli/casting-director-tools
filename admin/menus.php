@@ -35,9 +35,10 @@ function cdt_register_settings_pages() {
   );
   add_submenu_page(
     'casting-director-tools',  // parent_slug
-    __('Casting Director Tools Status', "casting-director-tools"), // $page_title
+    __('Casting Director Tools Settings', "casting-director-tools"), // $page_title
     __('Settings'), // menu_title
-    'list_users', // capability
+    'list_users',
+    // 'manage_options', // capability
     'casting-director-tools-settings', // menu_slug
     'cdt_display_settings_page', // callable function
   );

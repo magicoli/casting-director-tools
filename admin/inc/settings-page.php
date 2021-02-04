@@ -1,5 +1,5 @@
 <div class="wrap">
-	<h1><?php echo PLUGIN_NAME; ?></h1>
+	<h1><?php _e("Settings"); ?></h1>
 	<!-- <h1>OpenSimulator</h1> -->
   <?php screen_icon(); ?>
 	<form method="post" action="options.php">
@@ -100,6 +100,10 @@ if(!get_option('cdt_token')) {
 			};
 ?>
 		</table>
-		<?php  submit_button(); ?>
+		<?php
+		if ( current_user_can( 'manage_options' ) ) {
+			submit_button();
+		}
+		?>
 	</form>
 </div>
