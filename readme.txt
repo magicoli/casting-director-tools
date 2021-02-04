@@ -33,15 +33,8 @@ No. Well, somewhat.
 
 == Changelog ==
 
-= 0.2.3 =
-* calculate and store tokenized download URL
-
-= 0.2.2 =
-* renamed export page as talent
-* shortened some functions name as cdt_* instead of casting_director_tools_*
-* cleaner options html
-* added options 'password' type
-* fix options 'checkbox' type and 'string' (text) type
+= 0.3 =
+* Tokenized talent export for passwordless automation
 
 = 0.2 =
 * Talent export functional from admin pages

@@ -20,26 +20,12 @@ function cdt_display_talents_page()
 	require(plugin_dir_path(__FILE__) . 'inc/talents-page.php');
 }
 
-add_action('admin_init', function () {
-    if ($_GET['export'] ?? 0 && $_GET['page'] == 'casting-director-tools-talents') {
-        require(plugin_dir_path(__FILE__) . 'inc/export-download.php');
+add_action('init', function () {
+  $check=hash("md5", get_option('cdt_licence_key').get_option('cdt_token') );
+  if ($_GET['export'] ?? 0 && $_GET['page'] == 'casting-director-tools-talents' ) {
+    if($check==$_GET['hash'] || current_user_can( 'list_users' ) ) {
+      require(plugin_dir_path(__FILE__) . 'inc/export-download.php');
+      die();
     }
+  }
 });
-//
-// function cdt_export_link( $links ) {
-// 	// Build and escape the URL.
-// 	$url = esc_url( add_query_arg(
-// 		'page',
-// 		'casting-director-tools-talents',
-// 		get_admin_url() . 'options-general.php'
-// 	) );
-// 	// Create the link.
-// 	$settings_link = "<a href='$url'>" . __( 'Export' ) . '</a>';
-// 	// Adds the link to the end of the array.
-// 	array_push(
-// 		$links,
-// 		$settings_link
-// 	);
-// 	return $links;
-// } //end cdt_export_link()
-// add_filter( 'plugin_action_links_casting-director-tools/casting-director-tools-talents.php', 'cdt_export_link' );
