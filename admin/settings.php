@@ -16,7 +16,7 @@ function cdt_register_settings() {
   cdt_settings_add_option( 'cdt_token', "", array(
     'name' => __('Token'),
     // 'type'=>'password',
-    'description' => __('A random string, for passwordless exports. If changed, any existing automation must be reconfigured with the new download url.'),
+    'description' => __('Random string, used to authenticate passwordless exports. If changed, any existing automation must be reconfigured with the new download url.'),
   ));
   cdt_settings_add_option( 'cdt_export_url', "", array(
     'name' => __('Download url'),

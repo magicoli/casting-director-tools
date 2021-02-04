@@ -8,8 +8,8 @@
 <?php
 $export_url =  add_query_arg(
   array(
-		'export' => 'users',
     'page' =>'casting-director-tools-talents',
+		'export' => 'csv',
   ),
   get_admin_url() . "admin.php"
 );

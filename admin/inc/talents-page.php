@@ -12,4 +12,10 @@ $export_url = get_option(cdt_export_url);
   <!-- <p>Generating and downloading data can negatively impact system performance.</p>
   <a class="cdt-export-link" target="_blank" href="<?=$export_url?>"><button>Download talents</button></a>
   <?=$export_url?> -->
+  <p>Use the download button to export the talents list as .csv</p>
+  <?php if(!get_option('cdt_token') |! get_option('cdt_licence_key') ) { ?>
+    <p>For automation, a licence key and a token must be <a href="<?php menu_page_url('casting-director-tools-settings'); ?>">defined in settings page</a>.</p>
+  <?php } else { ?>
+    <p>Download url: <code><?php echo get_option('cdt_export_url'); ?></code></p>
+  <?php } ?>
 </div>
