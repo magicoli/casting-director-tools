@@ -18,6 +18,7 @@ anything usefull. But it's about to change.
 
 = Features =
 * Export users as csv
+* Tokenized url for passwordless export automation
 
 == Installation ==
 

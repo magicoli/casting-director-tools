@@ -152,7 +152,8 @@ $dest = $dir . "/{$type}meta_flat.csv";
 rename($source, $dest);
 // $wpdb->query('drop table ' . $tempTable);
 
-header("Content-type: text/csv");
+header("Content-type: text/csv charset=" . get_bloginfo('charset'));
+header("Content-Disposition: attachment; filename=\"" . PLUGIN_NAME . "-export.csv\"");
 header("Content-Disposition: attachment; filename=\"" . PLUGIN_NAME . "-export.csv\"");
 header("Pragma: no-cache");
 header("Expires: 0");
