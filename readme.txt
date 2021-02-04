@@ -33,6 +33,9 @@ No. Well, somewhat.
 
 == Changelog ==
 
+= 0.2.3 =
+* calculate and store tokenized download URL
+
 = 0.2.2 =
 * renamed export page as talent
 * shortened some functions name as cdt_* instead of casting_director_tools_*

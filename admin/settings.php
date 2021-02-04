@@ -10,17 +10,22 @@ if ( ! defined( 'WPINC' ) ) die;
 
 function cdt_register_settings() {
   cdt_settings_add_option( 'cdt_licence_key', "", array(
-    'name' => 'Licence key',
-    'description' => 'Licence key will unlock automatic updates and future features.',
+    'name' => __('Licence key'),
+    'description' => __('Licence key will unlock automatic updates and future features.'),
   ));
   cdt_settings_add_option( 'cdt_token', "", array(
-    'name' => 'Token',
-    'type'=>'password',
-    'description' => 'A random string, for authentication-less exports. If changed, any existing automation must be updated with the new export url.',
+    'name' => __('Token'),
+    // 'type'=>'password',
+    'description' => __('A random string, for passwordless exports. If changed, any existing automation must be reconfigured with the new download url.'),
+  ));
+  cdt_settings_add_option( 'cdt_export_url', "", array(
+    'name' => __('Download url'),
+    'type'=>'showlink',
+    // 'description' => __('A random string, for passwordless exports. If changed, any existing automation must be reconfigured with the new download url.'),
   ));
   cdt_settings_add_option('cdt_coffee', "", array(
-    'name' => 'Make coffee after login',
-    'label' => 'Yes',
+    'name' => __('Make coffee after login'),
+    // 'label' => __('Yes'),
     'type'=>'boolean',
   ));
 }

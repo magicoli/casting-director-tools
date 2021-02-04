@@ -12,12 +12,12 @@ $args = array(
   'orderby' => array('ID'),
   'order'   => 'DESC',
 );
-$query="select um_key from {$wpdb->prefix}um_metadata group by um_key order by um_key";
-$results = $wpdb->get_results("$query");
-foreach($results as $object) {
-  $um_keys[] = $object->um_key;
-  // echo "'$object->um_key',\n";
-}
+// $query="select um_key from {$wpdb->prefix}um_metadata group by um_key order by um_key";
+// $results = $wpdb->get_results("$query");
+// foreach($results as $object) {
+//   $um_keys[] = $object->um_key;
+//   // echo "'$object->um_key',\n";
+// }
 $um_keys=array(
   'nickname', // 1121
   'first_name', // 711

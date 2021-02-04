@@ -9,13 +9,15 @@
  * @Package: Casting Director Tools
  */
 
+if ( ! defined( 'WPINC' ) ) die;
+
 function cdt_display_talents_page()
 {
   global $CastingDirectorOptions;
-	if ( ! current_user_can( 'manage_options' ) ) {
+	if ( ! current_user_can( 'list_users' ) ) {
 			return;
 	}
-	require(plugin_dir_path(__FILE__) . 'inc/export-page.php');
+	require(plugin_dir_path(__FILE__) . 'inc/talents-page.php');
 }
 
 add_action('admin_init', function () {

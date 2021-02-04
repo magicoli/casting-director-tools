@@ -6,6 +6,27 @@
 		<?php settings_fields( 'casting_director_tools' ); ?>
 		<table class=form-table>
 <?php
+$export_url =  add_query_arg(
+  array(
+		'export' => 'users',
+    'page' =>'casting-director-tools-talents',
+  ),
+  get_admin_url() . "admin.php"
+);
+// $export_url = esc_url( add_query_arg(
+//   $export_url
+// ));
+if(get_option('cdt_licence_key') !="" && get_option('cdt_token') !="") {
+  $export_url = esc_url( add_query_arg(
+    'hash',hash("md5", get_option('cdt_licence_key').get_option('cdt_token')),
+    $export_url
+  ));
+}
+update_option('cdt_export_url', $export_url);
+if(!get_option('cdt_token')) {
+  update_option('cdt_token', substr(md5(openssl_random_pseudo_bytes(20)),-20));
+}
+
 			foreach ($CastingDirectorOptions as $category => $options) {
 				do_settings_sections( 'cdt_sections' );
 ?>
@@ -19,6 +40,7 @@
 				foreach ($options as $option => $args) {
 					$before="";
 					$after="";
+					$scripts="";
 					// $type=($type=='boolean') ? 'checkbox' : $type;
 					$default=$args['default'];
 					$name=$args['name'];
@@ -29,6 +51,11 @@
 					$label="<label for='$option'>" . __("$label") . "</label>";
 					$type=$args['type'];
 					$description=($args['description']) ? "<p id='$option-description' class=description>{$args['description']}</p>" : "";
+					$readonly=($args['readonly']) ? "readonly" : "";
+					if($args['copylink']) {
+						$scripts.="jQuery('[id*=\"$option\"]')[0].select();document.execCommand('copy');";
+						$class.=" copylink";
+					}
 					switch ($type) {
 						case 'boolean':
 							$type='checkbox';
@@ -40,8 +67,13 @@
 								$after=$label;
 							}
 							// $before=$name;
-							$input="<input id='$option' name='$option' type='$type' $checked/>";
+							$input="<input id='$option' name='$option' type='$type' $checked $readonly/>";
 							// $after=$label;
+							break;
+
+						case 'showlink':
+						  $before=$name;
+							$input="<a href='$value'>$value</a>";
 							break;
 
 						case 'string';
@@ -49,16 +81,19 @@
 						case NULL;
 							$type='text';
 						default:
-							$input="<input id='$option' name='$option' type='$type' class=regular-text value='$value' $checked/>";
+						  $class.="regular-text $class";
+							$input="<input id='$option' name='$option' type='$type' class='$class' value='$value' $onclick $readonly/>";
 							$before=$label;
 							break;
 					}
+					if($scripts) $scripts="<script type='text/javascript'>$scripts</script>";
 					echo "
 					<tr valign='top'>
 						<th scope='row'>$before</th>
 						<td>
 						$input$after
 						$description
+						$scripts
 						</td>
 					</tr>";
  				};
