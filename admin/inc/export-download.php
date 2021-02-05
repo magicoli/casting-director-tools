@@ -68,23 +68,23 @@ $um_keys=array(
   // 'photos_17_18_19', // 511
   // 'photos_17_18_19_20', // 423
 
-  // 'Cicatrices', // 4
-  // 'confection', // 70
-  // 'Couleurcheveux', // 109
-  // 'encolure', // 47
-  // 'gender', // 5
-  // 'hanche', // 75
-  // 'hauteur', // 174
-  // 'hide_in_members', // 3
-  // 'LongueurCheveux', // 113
-  // 'LongueurJeans', // 59
-  // 'Piercing', // 4
-  // 'pointure', // 58
-  // 'poitrine', // 117
-  // 'taille', // 112
-  // 'taillejeans', // 84
-  // 'Tatouage', // 4
-  // 'Yeux', // 95
+  'Cicatrices', // 4
+  'confection', // 70
+  'Couleurcheveux', // 109
+  'encolure', // 47
+  'gender', // 5
+  'hanche', // 75
+  'hauteur', // 174
+  'hide_in_members', // 3
+  'LongueurCheveux', // 113
+  'LongueurJeans', // 59
+  'Piercing', // 4
+  'pointure', // 58
+  'poitrine', // 117
+  'taille', // 112
+  'taillejeans', // 84
+  'Tatouage', // 4
+  'Yeux', // 95
   //
   // 'um_member_directory_data', // 8
   // 'wp_capabilities', // 13
