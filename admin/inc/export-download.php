@@ -1,10 +1,23 @@
 <?php
+if ( ! defined( 'WPINC' ) ) die;
+
+switch ($_GET['export']) {
+  case 'csv':
+    $ContentType="text/csv";
+    break;
+  case 'vcf':
+    $ContentType="text/x-vcard";
+    break;
+
+  default:
+    echo "Unknown format " . $_GET['export'];
+    echo __("Unknown format");
+    die;
+}
+$ext=$_GET['export'];
 global $wpdb;
 
-$path = wp_upload_dir();
-$dir = $path['path'];
-
-$source = $dir . "/{$type}_{$suffix}.csv";
+$source = get_temp_dir() . "cdt-export-download.$ext";
 $fp = fopen($source, 'w');
 
 $args = array(
@@ -139,45 +152,51 @@ foreach ( $users as $user ) {
       case 'phone_number':
       case 'mobile_number':
       case 'numtel':
-      $value=($value) ? "$value " : "";
+      $row[$key] = ($value) ? "$value " : "";
       break;
 
       case 'birth_date':
-      $value=preg_replace(':(\d{4})/(\d{2})/(\d{2}):', '${3}/${2}/${1}', $value);
+      $row[$key] = preg_replace(':(\d{4})/(\d{2})/(\d{2}):', '${3}/${2}/${1}', $value);
 
       default:
-      // code...
-      break;
       $row[$key] = $value;
+      break;
     }
-
-    $row[$key] = $value;
   }
 
-  // print_r($row);
-  if($i==0) fputcsv($fp, array_keys($row));
-  fputcsv($fp, $row);
+  switch ($_GET['export']) {
+    case 'csv':
+      if($i==0) fputcsv($fp, array_keys($row));
+      fputcsv($fp, $row);
+      // code...
+      break;
+
+    case 'vcf':
+      $vCard = "BEGIN:VCARD\r\n";
+      $vCard .= "VERSION:3.0\r\n";
+      $vCard .= "FN:" . $row['first_name'] . " " . $row['last_name'] . "\r\n";
+      $vCard .= "TITLE:" . $company_name . "\r\n";
+
+      $vCard .= "EMAIL;TYPE=internet,pref:" . $row['user_email'] . "\r\n";
+      // if($getPhoto) $vCard .= "PHOTO;ENCODING=b;TYPE=JPEG:" . $photo . "\r\n"; }
+      $vCard .= "TEL;TYPE=work,voice:" . $row['mobile_number'] . "\r\n";
+      $vCard .= "UID:" . $row['user_nicename'] . "@{$_SERVER['SERVER_NAME']}\r\n";
+      $vCard .= "END:VCARD\r\n";
+
+      fwrite($fp, $vCard);
+  }
   $i++;
   // if($i>5) break;
 }
-// echo "</pre>";
-// echo '</ul>';
 
-// foreach ($wpdb->get_results("select * from {$table}", ARRAY_A) as $k1 => $v1) {
-//     if ($k1 == 0) {
-//         fputcsv($fp, array_keys($v1));
-//     }
-//     fputcsv($fp, $v1);
-// }
-
+// $dest = wp_upload_dir()['basedir'] . "/export-download.$ext";
+// rename($source, $dest);
 fclose($fp);
-$dest = $dir . "/{$type}meta_flat.csv";
-rename($source, $dest);
-// $wpdb->query('drop table ' . $tempTable);
 
-header("Content-type: text/csv charset=" . get_bloginfo('charset'));
-header("Content-Disposition: attachment; filename=\"" . PLUGIN_NAME . "-export.csv\"");
-header("Content-Disposition: attachment; filename=\"" . PLUGIN_NAME . "-export.csv\"");
+header("Content-type: $ContentType charset=" . get_bloginfo('charset'));
+header("Content-Disposition: attachment; filename=\"" . PLUGIN_NAME . "-export.$ext\"");
 header("Pragma: no-cache");
 header("Expires: 0");
-die(file_get_contents($dest));
+readfile($source);
+unlink($source);
+die;

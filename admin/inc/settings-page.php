@@ -6,26 +6,33 @@
 		<?php settings_fields( 'casting_director_tools' ); ?>
 		<table class=form-table>
 <?php
-$export_url =  add_query_arg(
-  array(
-    'page' =>'casting-director-tools-talents',
-		'export' => 'csv',
-  ),
-  get_admin_url() . "admin.php"
-);
-// $export_url = esc_url( add_query_arg(
-//   $export_url
-// ));
-if(get_option('cdt_licence_key') !="" && get_option('cdt_token') !="") {
-  $export_url = esc_url( add_query_arg(
-    'hash',hash("md5", get_option('cdt_licence_key').get_option('cdt_token')),
-    $export_url
-  ));
-}
-update_option('cdt_export_url', $export_url);
-if(!get_option('cdt_token')) {
-  update_option('cdt_token', substr(md5(openssl_random_pseudo_bytes(20)),-20));
-}
+			// $export_url = esc_url( add_query_arg(
+			//   $export_url
+			// ));
+			if(!get_option('cdt_token')) {
+				update_option('cdt_token', substr(md5(openssl_random_pseudo_bytes(20)),-20));
+			}
+
+			if(get_option('cdt_licence_key') !="" && get_option('cdt_token') !="") {
+				$export_url_csv = esc_url( add_query_arg(
+					array(
+						'page' => 'casting-director-tools-talents',
+						'hash' => hash("md5", get_option('cdt_licence_key').get_option('cdt_token')),
+						'export' => 'csv',
+					),
+					get_admin_url() . "admin.php"
+				));
+				$export_url_vcf = esc_url( add_query_arg(
+					array(
+						'page' => 'casting-director-tools-talents',
+						'hash' => hash("md5", get_option('cdt_licence_key').get_option('cdt_token')),
+						'export' => 'vcf',
+					),
+					get_admin_url() . "admin.php"
+				));
+				update_option('cdt_export_vcf', $export_url_vcf);
+			}
+			update_option('cdt_export_url', $export_url_csv);
 
 			foreach ($CastingDirectorOptions as $category => $options) {
 				do_settings_sections( 'cdt_sections' );

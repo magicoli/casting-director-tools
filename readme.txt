@@ -34,6 +34,9 @@ No. Well, somewhat.
 
 == Changelog ==
 
+= 0.4 =
+* added .vcf (addresbook) export format
+
 = 0.3 =
 * Tokenized talent export for passwordless automation
 
