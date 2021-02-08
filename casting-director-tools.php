@@ -8,7 +8,7 @@
  * Author URI:      https://magiiic.com/
  * Text Domain:     casting-director-tools
  * Domain Path:     /languages
- * Version:         0.4.1
+ * Version:         0.5
  *
  * @package         Casting_Director_Tools
  *
@@ -29,6 +29,8 @@ if(is_admin()) {
   // require_once __DIR__ . '/admin/wp-dependencies.php';
 }
 
+require(plugin_dir_path(__FILE__) . '/users/profile.php');
+
 /** Enable plugin updates, un comment "// true" line for license check **/
 require_once plugin_dir_path( __FILE__ ) . 'lib/wp-package-updater/class-wp-package-updater.php';
 $cdt_updater = new WP_Package_Updater(
@@ -37,3 +39,10 @@ $cdt_updater = new WP_Package_Updater(
 	wp_normalize_path( plugin_dir_path( __FILE__ ) ),
 	// true
 );
+
+function cdt_load_plugin_css() {
+    // $plugin_url = plugin_dir_url( __FILE__ );
+
+    wp_enqueue_style( 'cdt', plugin_dir_url( __FILE__ ) . 'style.css' );
+}
+add_action( 'wp_enqueue_scripts', 'cdt_load_plugin_css' );

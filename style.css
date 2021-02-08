@@ -1,0 +1,104 @@
+body #load {
+  display: none;
+}
+
+.um-member-photo img {
+  border: 5px solid #fff;
+  background: #fff;
+  width: 300px!important;
+  height: 300px!important;
+  float: none!important;
+  border: solid 1px #000000!important;
+}
+
+.bold-icons .select2-search input {
+  background-image: url !important;
+}
+#sidebar {
+  display: none;
+}
+
+.um-page-password-reset .um-field .um-field-area,
+.um-page-login .um-field .um-field-area {
+  margin-left: 0;
+}
+
+.logged-in .hide-logged-in {
+  display: none;
+}
+.show-logged-in {
+  display: none;
+}
+.logged-in .show-logged-in {
+  display: block;
+}
+.no-img .woo-buttons-on-img {
+  display: none;
+}
+
+.um-col-alt {
+    position: fixed;
+    bottom: 1em;
+    right: 1em;
+    background: #eee;
+    border: solid 1px black;
+    padding: 1em;
+    flex-shrink: 0;
+}
+.um-col-alt .um-half {
+    width: 10em;
+}
+
+.wp-block-pullquote blockquote,
+.wp-block-pullquote blockquote p {
+    background-color: transparent !important;
+    padding: 0;
+    margin: 0 auto !important;
+    text-align: center;
+}
+
+
+@media print {
+  @page {
+    size:  auto;   /* auto is the initial value */
+    margin: 0mm;  /* this affects the margin in the printer settings */
+  }
+
+  html {
+    background-color: #FFFFFF;
+    margin: 0px;  /* this affects the margin on the html before sending to printer */
+  }
+
+  body {
+    /* border: solid 1px blue ; */
+    margin: 10mm 15mm 10mm 15mm; /* margin you want for the content */
+  }
+
+  header .top-bar,
+  header .mini-widgets,
+  header #primary-menu,
+  #phantom,
+  #footer,
+  .um-field-label-icon
+  {
+    display: none !important;
+  }
+
+  .um-field-label label {
+    font-size: 70% !important;
+    font-weight: normal !important;
+  }
+  .um-field:not(.um-field-image) .um-field-label {
+    width: 120px;
+  }
+  .um-field:not(.um-field-image) .um-field-area {
+    margin-left: 140px;
+  }
+}
+
+#customer_login > div form > .form-row:not(.form-row-wide) {
+  width: calc(50% - 10px) !important;
+}
+#customer_login > div form > .form-row.form-row-last:not(.form-row-wide) {
+  margin-left: 20px;
+}

@@ -22,6 +22,18 @@ function cdt_register_settings() {
     'description' => __('Random string, used to authenticate passwordless exports. If changed, any existing automation must be reconfigured with the new download url.'),
     'readonly' => $readonly,
   ));
+  cdt_settings_add_option( 'cdt_adduser_clean', "", array(
+    'category' => __('Profiles'),
+    'name' => __('Clean add user form'),
+    'type'=>'boolean',
+    'readonly' => $readonly,
+  ));
+  cdt_settings_add_option( 'cdt_adduser_clean_admin', "", array(
+    'category' => __('Profiles'),
+    'name' => __('Clean add user form for admin'),
+    'type'=>'boolean',
+    'readonly' => (get_option('cdt_adduser_clean')) ? $readonly : true,
+  ));
   // cdt_settings_add_option( 'cdt_export_url', "", array(
   //   'name' => __('Download url'),
   //   'type'=>'showlink',
