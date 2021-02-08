@@ -35,7 +35,9 @@ No. Well, somewhat.
 == Changelog ==
 
 = 0.4 =
-* added .vcf (addresbook) export format
+* only show download button, removed debug url display from settings pages
+* protect generated export file from unauthorized download
+* bases for .vcf (addresbook) export format (not active)
 
 = 0.3 =
 * Tokenized talent export for passwordless automation
