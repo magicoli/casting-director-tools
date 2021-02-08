@@ -12,6 +12,11 @@ function cdt_register_settings() {
   if ( ! current_user_can( 'manage_options' ) ) {
     $readonly=true;
   }
+  cdt_settings_add_option('cdt_coffee', "", array(
+    'name' => __('Make coffee after login'),
+    'type'=>'boolean',
+    'readonly' => $readonly,
+  ));
   cdt_settings_add_option( 'cdt_licence_key', "", array(
     'name' => __('Licence key'),
     'description' => __('Licence key will unlock automatic updates and future features.'),
@@ -24,14 +29,16 @@ function cdt_register_settings() {
   ));
   cdt_settings_add_option( 'cdt_adduser_clean', "", array(
     'category' => __('Profiles'),
-    'name' => __('Clean add user form'),
+    'name' => __('Adjust "add user" form'),
     'type'=>'boolean',
     'readonly' => $readonly,
+    'description' => __('Hide and automatically generate user_login, require first and last name, strip unnecessary fields.'),
   ));
   cdt_settings_add_option( 'cdt_adduser_clean_admin', "", array(
     'category' => __('Profiles'),
-    'name' => __('Clean add user form for admin'),
+    'name' => __('Adjust "add user" form for admin too'),
     'type'=>'boolean',
+    'description' => __('For debug purpose.'),
     'readonly' => (get_option('cdt_adduser_clean')) ? $readonly : true,
   ));
   // cdt_settings_add_option( 'cdt_export_url', "", array(
@@ -42,11 +49,6 @@ function cdt_register_settings() {
   //   'name' => __('Address book'),
   //   'type'=>'showlink',
   // ));
-  cdt_settings_add_option('cdt_coffee', "", array(
-    'name' => __('Make coffee after login'),
-    'type'=>'boolean',
-    'readonly' => $readonly,
-  ));
 }
 add_action( 'admin_init', 'cdt_register_settings' );
 
