@@ -1,5 +1,5 @@
 <?php
-$export_url = get_option(cdt_export_url);
+$export_url = get_option('cdt_export_url');
 // $export_vcf = get_option(cdt_export_vcf);
 ?>
 <div class="wrap">
