@@ -81,7 +81,7 @@ function cdt_user_profile_fields_disable_js() {
 <?php
 }
 
-function generate_user_login($data) {
+function cdt_generate_user_login($data) {
   if($_REQUEST['user_login'] != "auto-generated") return $data;
 
   global $wpdb;
@@ -110,8 +110,8 @@ function generate_user_login($data) {
   $data['user_nicename'] = $user_login;
   return $data;
 }
-// add_action( 'wp_pre_insert_user_data', 'generate_user_login', 10, 1);
-add_filter( 'wp_pre_insert_user_data', 'generate_user_login' );
+// add_action( 'wp_pre_insert_user_data', 'cdt_generate_user_login', 10, 1);
+add_filter( 'wp_pre_insert_user_data', 'cdt_generate_user_login' );
 
 add_action("admin_init", "fix_nickname_and_redirect_to_profile");
 function fix_nickname_and_redirect_to_profile() {

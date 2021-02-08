@@ -34,6 +34,9 @@ No. Well, somewhat.
 
 == Changelog ==
 
+= 0.5 =
+* merged kadija-additions plugin inside this one
+
 = 0.4 =
 * only show download button, removed debug url display from settings pages
 * protect generated export file from unauthorized download
