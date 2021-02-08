@@ -73,8 +73,9 @@
 								unset($before);
 								$after=$label;
 							}
+							if($readonly) $onclick="onclick='return false;'";
 							// $before=$name;
-							$input="<input id='$option' name='$option' type='$type' $checked $readonly/>";
+							$input="<input id='$option' name='$option' type='$type' $checked $readonly $onclick />";
 							// $after=$label;
 							break;
 
