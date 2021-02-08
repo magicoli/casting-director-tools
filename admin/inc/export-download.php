@@ -20,6 +20,9 @@ global $wpdb;
 $source = get_temp_dir() . "cdt-export-download.$ext";
 $fp = fopen($source, 'w');
 
+// $profilebaseurl = dirname(um_user_profile_url());
+$profilebaseurl=get_site_url() . "/" . (get_option('cdt_profile_url_endpoint') ? get_option('cdt_profile_url_endpoint') : 'author') . "/";
+
 $args = array(
   'role_in'    => array('members','um_member','um_expired_member','free-member','subscriber','customer'),
   'orderby' => array('ID'),
@@ -112,6 +115,8 @@ $i=0;
 foreach ( $users as $user ) {
   // fputcsv($fp, array_keys($user));
   // print_r($user);
+  $um = UM()->user($user-ID);
+
   $meta = get_user_meta($user->ID);
   $row=array(
     'ID' => $user->ID,
@@ -123,7 +128,7 @@ foreach ( $users as $user ) {
     // 'mobile_number', // 5
     // 'numtel', // 4
 
-    'profile' => get_author_posts_url( $user->ID, $user->user_nicename ),
+    'profile' => $profilebaseurl . $user->user_nicename . "/",
     'user_nicename' => $user->user_nicename,
     'website' => $user->user_url,
     // 'age' => '', // 612

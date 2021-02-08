@@ -27,6 +27,13 @@ function cdt_register_settings() {
     'description' => __('Random string, used to authenticate passwordless exports. If changed, any existing automation must be reconfigured with the new download url.'),
     'readonly' => $readonly,
   ));
+  cdt_settings_add_option( 'cdt_profile_url_endpoint', "", array(
+    'category' => __('Profiles'),
+    'name' => __('Profiles URL endpoint'),
+    'type'=>'text',
+    'default'=>'author',
+    'readonly' => $readonly,
+  ));
   cdt_settings_add_option( 'cdt_adduser_clean', "", array(
     'category' => __('Profiles'),
     'name' => __('Adjust "add user" form'),
