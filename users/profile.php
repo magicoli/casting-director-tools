@@ -113,8 +113,8 @@ function cdt_generate_user_login($data) {
 // add_action( 'wp_pre_insert_user_data', 'cdt_generate_user_login', 10, 1);
 add_filter( 'wp_pre_insert_user_data', 'cdt_generate_user_login' );
 
-add_action("admin_init", "fix_nickname_and_redirect_to_profile");
-function fix_nickname_and_redirect_to_profile() {
+add_action("admin_init", "cdt_fix_nickname_and_redirect_to_profile");
+function cdt_fix_nickname_and_redirect_to_profile() {
 	if(!empty($_GET['id']) && !empty($_GET['update']) && ($_GET['update'] == 'add')) {
 		$userid = $_GET['id'];
 		$user = get_userdata( $userid );
