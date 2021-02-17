@@ -2,13 +2,15 @@ body #load {
   display: none;
 }
 
-.um-member-photo img {
+.um-members-list {}
+.um-members-grid .um-member-photo img {
   border: 5px solid #fff;
   background: #fff;
-  width: 300px!important;
-  height: 300px!important;
-  float: none!important;
-  border: solid 1px #000000!important;
+  width: 300px !important;
+  height: 300px !important;
+  float: none !important;
+  border: solid 1px #000000 !important;
+  }
 }
 
 .bold-icons .select2-search input {
