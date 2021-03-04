@@ -34,6 +34,9 @@ No. Well, somewhat.
 
 == Changelog ==
 
+= 0.6.3 =
+* updated author
+
 = 0.6.2 =
 * hide license key form in Plugins list when license is active
 * way lighter banners
