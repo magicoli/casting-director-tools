@@ -34,6 +34,12 @@ No. Well, somewhat.
 
 == Changelog ==
 
+= 0.6 =
+* new license key support for update server
+* new local translations support
+* updated translation strings to text domain
+* removed PLUGIN_NAME and PLUGIN_SLUG constants
+
 = 0.5 =
 * merged kadija-additions plugin inside this one
 
