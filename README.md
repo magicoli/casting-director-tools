@@ -34,6 +34,9 @@ No. Well, somewhat.
 
 ## Changelog
 
+### 0.6.1
+* lighter banners
+
 ### 0.6
 * new license key support for update server
 * new local translations support
