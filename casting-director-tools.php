@@ -21,6 +21,15 @@
 // If this file is called directly, abort.
 if ( ! defined( 'WPINC' ) ) die;
 
+function cdt_load_textdomain() {
+	$textdomain = "casting-director-tools";
+	load_plugin_textdomain( $textdomain, false, dirname( plugin_basename( __FILE__ ) ) . '/languages/' );
+}
+cdt_load_textdomain();
+// add_action( 'init', 'cdt_load_textdomain' );
+//   some translations are missing when using add_action,
+//   must be triggered before acf fields definitions in inc/post-fields.php
+
 if(is_admin()) {
   require_once __DIR__ . '/admin/init.php';
   // require_once __DIR__ . '/admin/wp-dependencies.php';

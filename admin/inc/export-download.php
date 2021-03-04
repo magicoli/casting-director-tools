@@ -10,8 +10,7 @@ switch ($_GET['export']) {
     break;
 
   default:
-    echo "Unknown format " . $_GET['export'];
-    echo __("Unknown format");
+    echo __("Unknown format", 'casting-director-tools') . $_GET['export'];
     die;
 }
 $ext=$_GET['export'];
