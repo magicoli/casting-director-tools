@@ -37,7 +37,7 @@ $cdt_updater = new WP_Package_Updater(
 	'https://magiiic.com',
 	wp_normalize_path( __FILE__ ),
 	wp_normalize_path( plugin_dir_path( __FILE__ ) ),
-	// true
+	true
 );
 
 function cdt_load_plugin_css() {

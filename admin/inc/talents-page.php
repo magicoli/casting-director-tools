@@ -9,7 +9,7 @@ $export_url = get_option('cdt_export_url');
     <a class=page-title-action href="<?=$export_vcf?>" class="page-title-action"><?php _e("Address book"); ?></a>
   <?php } ?>
   <p>Use the download button to export the talents list as .csv <?php if($export_vcf) { echo "or .vcf" ; } ?></p>
-  <?php if(!get_option('cdt_token') |! get_option('cdt_licence_key') ) { ?>
+  <?php if(!get_option('cdt_token') |! get_option('license_key_casting-director-tools') ) { ?>
     <p>For automation, a licence key and a token must be <a href="<?php menu_page_url('casting-director-tools-settings'); ?>">defined in settings page</a>.</p>
   <?php } ?>
 </div>

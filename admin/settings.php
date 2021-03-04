@@ -17,7 +17,7 @@ function cdt_register_settings() {
     'type'=>'boolean',
     'readonly' => $readonly,
   ));
-  cdt_settings_add_option( 'cdt_licence_key', "", array(
+  cdt_settings_add_option( 'license_key_casting-director-tools', "", array(
     'name' => __('Licence key'),
     'description' => __('Licence key will unlock automatic updates and future features.'),
     'readonly' => $readonly,
