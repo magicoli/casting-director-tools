@@ -21,9 +21,6 @@
 // If this file is called directly, abort.
 if ( ! defined( 'WPINC' ) ) die;
 
-if (!defined('PLUGIN_NAME')) define('PLUGIN_NAME', 'Casting Director Tools');
-if (!defined('PLUGIN_SLUG')) define('PLUGIN_SLUG', 'casting-director-tools');
-
 if(is_admin()) {
   require_once __DIR__ . '/admin/init.php';
   // require_once __DIR__ . '/admin/wp-dependencies.php';

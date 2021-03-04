@@ -201,7 +201,7 @@ foreach ( $users as $user ) {
 fclose($fp);
 
 header("Content-type: $ContentType charset=" . get_bloginfo('charset'));
-header("Content-Disposition: attachment; filename=\"" . PLUGIN_NAME . "-export.$ext\"");
+header("Content-Disposition: attachment; filename=\"" . 'Casting Director Tools' . "-export.$ext\"");
 header("Pragma: no-cache");
 header("Expires: 0");
 readfile($source);

@@ -11,7 +11,7 @@ if ( ! defined( 'WPINC' ) ) die;
 global $CastingDirectorOptions;
 function cdt_register_settings_pages() {
   // default Settings submenu
-  // add_options_page(PLUGIN_NAME, PLUGIN_NAME, 'manage_options', PLUGIN_SLUG, 'cdt_display_settings_page');
+  // add_options_page('Casting Director Tools', 'Casting Director Tools', 'manage_options', casting-director-tools, 'cdt_display_settings_page');
 
   // Own menu
   add_menu_page(
