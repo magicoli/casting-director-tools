@@ -1,5 +1,5 @@
 === Casting Director Tools ===
-Contributors: magicoli
+Contributors: magicoli69
 Donate link: https://paypal.me/magicoli
 Tags: casting,director,talent,agency
 Requires at least: 4.5
@@ -9,12 +9,12 @@ Stable tag: master
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-A small tools collection for casting directors
+Handy tools collection for casting directors
 
 == Description ==
 
-A small tools collection for casting directors. So small that it doesn't do
-anything usefull. But it's about to change.
+A collection of handy tools for casting directors. Very small for now but I have
+great expectations.
 
 = Features =
 * Export users as csv

@@ -3,8 +3,8 @@
  * Plugin Name:     Casting Director Tools
  * Plugin URI:      https://git.magiiic.com/wordpress/casting-director-tools
  * GitLab Plugin URI: https://git.magiiic.com/wordpress/casting-director-tools
- * Description:     A small tools collection for casting directors
- * Author:          Olivier van Helden
+ * Description:     Handy tools for casting directors
+ * Author:          Magiiic
  * Author URI:      https://magiiic.com/
  * Text Domain:     casting-director-tools
  * Domain Path:     /languages
