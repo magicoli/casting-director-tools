@@ -34,6 +34,9 @@ No. Well, somewhat.
 
 ## Changelog
 
+### 0.6.5
+* added .gitattributes and updated .distignore to optimize zip release
+
 ### 0.6.4
 * updated Plugin URI
 * changed url in registration notice
