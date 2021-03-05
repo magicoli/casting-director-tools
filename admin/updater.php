@@ -43,7 +43,7 @@ function cdt_alter_license_notice() {
           installRow.find('div.row-actions').append(' <span> | <a class="wppus-license-switch casting-director-tools" href="#">' + buttonText + '</a></span>');
         } else {
           licenseRow.show();
-          var RegisterText = "<?php echo sprintf(__('Register on %s to get a license key', 'casting-director-tools'), '<a href=https://magiiic.com/wordpress/plugins/ target=_blank>Magiiic.com</a>'); ?>";
+          var RegisterText = "<?php echo sprintf(__('Register on %s to get a license key', 'casting-director-tools'), '<a href=https://magiiic.com/wordpress/casting-director-tools/ target=_blank>Magiiic.com</a>'); ?>";
           licenseRow.find('.wrap-license').append( "<p class='getlicense'>" + RegisterText + "</p>" );
         }
       });
