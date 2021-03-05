@@ -41,3 +41,4 @@ node_modules export-ignore
 *.zip export-ignore
 sources export-ignore
 .gitattributes export-ignore
+noway
