@@ -34,6 +34,11 @@ No. Well, somewhat.
 
 == Changelog ==
 
+= 0.6.4 =
+* updated Plugin URI
+* changed url in registration notice
+* license key read only in settings
+
 = 0.6.3 =
 * updated author
 

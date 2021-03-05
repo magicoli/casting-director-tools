@@ -5,7 +5,7 @@
 * Requires at least: 4.5
 * Tested up to: 5.6
 * Requires PHP: 5.6
-Stable tag: master
+* Requires PHP: master
 * License: GPLv2 or later
 * License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -33,6 +33,11 @@ great expectations.
 No. Well, somewhat.
 
 ## Changelog
+
+### 0.6.4
+* updated Plugin URI
+* changed url in registration notice
+* license key read only in settings
 
 ### 0.6.3
 * updated author
