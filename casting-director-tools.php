@@ -1,8 +1,7 @@
 <?php
 /**
  * Plugin Name:     Casting Director Tools
- * Plugin URI:      https://git.magiiic.com/wordpress/casting-director-tools
- * GitLab Plugin URI: https://git.magiiic.com/wordpress/casting-director-tools
+ * Plugin URI:      https://magiiic.com/wordpress/casting-director-tools/
  * Description:     A small tools collection for casting directors
  * Author:          Olivier van Helden
  * Author URI:      https://magiiic.com/

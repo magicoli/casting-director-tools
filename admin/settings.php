@@ -20,7 +20,7 @@ function cdt_register_settings() {
   cdt_settings_add_option( 'cdt_licence_key', "", array(
     'name' => __('Licence key'),
     'description' => __('Licence key will unlock automatic updates and future features.'),
-    'readonly' => $readonly,
+    'readonly' => true,
   ));
   cdt_settings_add_option( 'cdt_token', "", array(
     'name' => __('Token'),
