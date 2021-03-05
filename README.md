@@ -34,14 +34,9 @@ No. Well, somewhat.
 
 ## Changelog
 
-### 0.6.7
-* test again
-
-### 0.6.6
-* test again
-
-### 0.6.5
-* added .gitattributes and updated .distignore to optimize zip release
+### 0.6.8
+* cleanup test environment files
+* exclude development and source files from .zip release
 
 ### 0.6.4
 * updated Plugin URI

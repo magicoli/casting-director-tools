@@ -34,6 +34,10 @@ No. Well, somewhat.
 
 == Changelog ==
 
+= 0.6.8 =
+* cleanup test environment files
+* exclude development and source files from .zip release
+
 = 0.6.4 =
 * updated Plugin URI
 * changed url in registration notice
