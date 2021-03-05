@@ -34,6 +34,9 @@ No. Well, somewhat.
 
 ## Changelog
 
+### 0.6.7
+* test again
+
 ### 0.6.6
 * test again
 
