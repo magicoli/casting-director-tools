@@ -1,0 +1,65 @@
+# Casting Director Tools
+* Contributors: magicoli69
+* Donate link: https://paypal.me/magicoli
+* Tags: casting,director,talent,agency
+* Requires at least: 4.5
+* Tested up to: 5.6
+* Requires PHP: 5.6
+Stable tag: master
+* License: GPLv2 or later
+* License URI: https://www.gnu.org/licenses/gpl-2.0.html
+
+Handy tools collection for casting directors
+
+## Description
+
+A collection of handy tools for casting directors. Very small for now but I have
+great expectations.
+
+### Features
+* Export users as csv
+* Tokenized url for passwordless export automation
+
+## Installation
+
+1. Unzip and place `casting-director-tools` folder in wp-content/plugins/
+   directory
+2. Activate the plugin through the 'Plugins' menu in WordPress
+
+## Frequently Asked Questions
+
+### Is it ready?
+
+No. Well, somewhat.
+
+## Changelog
+
+### 0.6.3
+* updated author
+
+### 0.6.2
+* hide license key form in Plugins list when license is active
+* way lighter banners
+
+### 0.6.1
+* lighter banners
+
+### 0.6
+* new license key support for update server
+* new local translations support
+* updated translation strings to text domain
+* removed PLUGIN_NAME and PLUGIN_SLUG constants
+
+### 0.5
+* merged kadija-additions plugin inside this one
+
+### 0.4
+* only show download button, removed debug url display from settings pages
+* protect generated export file from unauthorized download
+* bases for .vcf (addresbook) export format (not active)
+
+### 0.3
+* Tokenized talent export for passwordless automation
+
+### 0.2
+* Talent export functional from admin pages

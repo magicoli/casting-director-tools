@@ -2,12 +2,12 @@
 /**
  * Plugin Name:     Casting Director Tools
  * Plugin URI:      https://magiiic.com/wordpress/casting-director-tools/
- * Description:     A small tools collection for casting directors
+ * Description:     Handy Tools for casting directors
  * Author:          Olivier van Helden
  * Author URI:      https://magiiic.com/
  * Text Domain:     casting-director-tools
  * Domain Path:     /languages
- * Version:         0.5.4
+ * Version:         0.6.3
  *
  * @package         Casting_Director_Tools
  *
@@ -20,8 +20,14 @@
 // If this file is called directly, abort.
 if ( ! defined( 'WPINC' ) ) die;
 
-if (!defined('PLUGIN_NAME')) define('PLUGIN_NAME', 'Casting Director Tools');
-if (!defined('PLUGIN_SLUG')) define('PLUGIN_SLUG', 'casting-director-tools');
+function cdt_load_textdomain() {
+	$textdomain = "casting-director-tools";
+	load_plugin_textdomain( $textdomain, false, dirname( plugin_basename( __FILE__ ) ) . '/languages/' );
+}
+cdt_load_textdomain();
+// add_action( 'init', 'cdt_load_textdomain' );
+//   some translations are missing when using add_action,
+//   must be triggered before acf fields definitions in inc/post-fields.php
 
 if(is_admin()) {
   require_once __DIR__ . '/admin/init.php';
@@ -36,7 +42,7 @@ $cdt_updater = new WP_Package_Updater(
 	'https://magiiic.com',
 	wp_normalize_path( __FILE__ ),
 	wp_normalize_path( plugin_dir_path( __FILE__ ) ),
-	// true
+	true
 );
 
 function cdt_load_plugin_css() {

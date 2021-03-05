@@ -13,47 +13,47 @@ function cdt_register_settings() {
     $readonly=true;
   }
   cdt_settings_add_option('cdt_coffee', "", array(
-    'name' => __('Make coffee after login'),
+    'name' => __('Make coffee after login', 'casting-director-tools'),
     'type'=>'boolean',
     'readonly' => $readonly,
   ));
-  cdt_settings_add_option( 'cdt_licence_key', "", array(
-    'name' => __('Licence key'),
-    'description' => __('Licence key will unlock automatic updates and future features.'),
+  cdt_settings_add_option( 'license_key_casting-director-tools', "", array(
+    'name' => __('Licence key', 'casting-director-tools'),
+    'description' => __('Licence key will unlock automatic updates and future features.', 'casting-director-tools'),
     'readonly' => true,
   ));
   cdt_settings_add_option( 'cdt_token', "", array(
-    'name' => __('Token'),
-    'description' => __('Random string, used to authenticate passwordless exports. If changed, any existing automation must be reconfigured with the new download url.'),
+    'name' => __('Token', 'casting-director-tools'),
+    'description' => __('Random string, used to authenticate passwordless exports. If changed, any existing automation must be reconfigured with the new download url.', 'casting-director-tools'),
     'readonly' => $readonly,
   ));
   cdt_settings_add_option( 'cdt_profile_url_endpoint', "", array(
-    'category' => __('Profiles'),
-    'name' => __('Profiles URL endpoint'),
+    'category' => __('Profiles', 'casting-director-tools'),
+    'name' => __('Profiles URL endpoint', 'casting-director-tools'),
     'type'=>'text',
     'default'=>'author',
     'readonly' => $readonly,
   ));
   cdt_settings_add_option( 'cdt_adduser_clean', "", array(
-    'category' => __('Profiles'),
-    'name' => __('Adjust "add user" form'),
+    'category' => __('Profiles', 'casting-director-tools'),
+    'name' => __('Adjust "add user" form', 'casting-director-tools'),
     'type'=>'boolean',
     'readonly' => $readonly,
-    'description' => __('Hide and automatically generate user_login, require first and last name, strip unnecessary fields.'),
+    'description' => __('Hide and automatically generate user_login, require first and last name, strip unnecessary fields.', 'casting-director-tools'),
   ));
   cdt_settings_add_option( 'cdt_adduser_clean_admin', "", array(
-    'category' => __('Profiles'),
-    'name' => __('Adjust "add user" form for admin too'),
+    'category' => __('Profiles', 'casting-director-tools'),
+    'name' => __('Adjust "add user" form for admin too', 'casting-director-tools'),
     'type'=>'boolean',
-    'description' => __('For debug purpose.'),
+    'description' => __('For debug purpose.', 'casting-director-tools'),
     'readonly' => (get_option('cdt_adduser_clean')) ? $readonly : true,
   ));
   // cdt_settings_add_option( 'cdt_export_url', "", array(
-  //   'name' => __('Download url'),
+  //   'name' => __('Download url', 'casting-director-tools'),
   //   'type'=>'showlink',
   // ));
   // cdt_settings_add_option( 'cdt_export_vcf', "", array(
-  //   'name' => __('Address book'),
+  //   'name' => __('Address book', 'casting-director-tools'),
   //   'type'=>'showlink',
   // ));
 }
@@ -76,7 +76,7 @@ function cdt_settings_link( $links ) {
 		get_admin_url() . 'options-general.php'
 	) );
 	// Create the link.
-	$settings_link = "<a href='$url'>" . __( 'Settings' ) . '</a>';
+	$settings_link = "<a href='$url'>" . __( 'Settings' , 'casting-director-tools') . '</a>';
 	// Adds the link to the end of the array.
 	array_push(
 		$links,

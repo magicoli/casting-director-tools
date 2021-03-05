@@ -135,12 +135,12 @@ function cdt_register_form() {
 
   ?>
   <p class="form-row form-row-first">
-    <label for="first_name"><?php _e( 'First Name' ) ?> <span class="required">*</span></label>
+    <label for="first_name"><?php _e( 'First Name' , 'casting-director-tools') ?> <span class="required">*</span></label>
     <input type="text" name="first_name" id="first_name" class="input" value="<?php echo esc_attr( wp_unslash( $first_name ) ); ?>" size="25" required />
   </p>
 
   <p class="form-row form-row-last">
-    <label for="last_name"><?php _e( 'Last Name' ) ?> <span class="required">*</span></label>
+    <label for="last_name"><?php _e( 'Last Name' , 'casting-director-tools') ?> <span class="required">*</span></label>
     <input type="text" name="last_name" id="last_name" class="input" value="<?php echo esc_attr( wp_unslash( $last_name ) ); ?>" size="25" required />
   </p>
   <div class="clear"></div>
@@ -154,10 +154,10 @@ add_filter( 'woocommerce_registration_errors', 'cdt_registration_errors', 10, 3 
 function cdt_registration_errors( $errors, $sanitized_user_login, $user_email ) {
 
   if ( empty( $_POST['first_name'] ) || ! empty( $_POST['first_name'] ) && trim( $_POST['first_name'] ) == '' ) {
-    $errors->add( 'first_name_error', __( '<strong>ERROR</strong>: You must include a first name.' ) );
+    $errors->add( 'first_name_error', sprintf('<strong>%s</strong>: %s.', __( 'Error', 'casting-director-tools' ), __('You must include a first name', 'casting-director-tools' ) ) );
   }
   if ( empty( $_POST['last_name'] ) || ! empty( $_POST['last_name'] ) && trim( $_POST['last_name'] ) == '' ) {
-    $errors->add( 'last_name_error', __( '<strong>ERROR</strong>: You must include a first name.' ) );
+    $errors->add( 'last_name_error', sprintf('<strong>%s</strong>: %s.', __( 'Error', 'casting-director-tools' ), __('You must include a last name', 'casting-director-tools' ) ) );
   }
   return $errors;
 }
