@@ -34,6 +34,9 @@ No. Well, somewhat.
 
 ## Changelog
 
+### 0.6.9
+* queue wppus-hide-licence-warnings.js instead of hard coding
+
 ### 0.6.8
 * cleanup test environment files
 * exclude development and source files from .zip release
