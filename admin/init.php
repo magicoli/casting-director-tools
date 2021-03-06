@@ -30,7 +30,7 @@ if ( ! defined( 'CDT_PLUGIN_URI' ) ) define('CDT_PLUGIN_URI', $plugin_data['Plug
 if ( ! defined( 'CDT_AUTHOR_NAME' ) ) define('CDT_AUTHOR_NAME', $plugin_data['Author'] );
 if ( ! defined( 'CDT_TXDOM' ) ) define('CDT_TXDOM', ($plugin_data['TextDomain']) ? $plugin_data['TextDomain'] : CDT_SLUG );
 if ( ! defined( 'CDT_DATA_SLUG' ) ) define('CDT_DATA_SLUG', sanitize_title(CDT_PLUGIN_NAME) );
-if ( ! defined( 'CDT_STORE_LINK' ) ) define('CDT_STORE_LINK', "<a href=" . CDT_PLUGIN_URI . " target=_blank>" . CDT_SHORTNAME . "</a>");
+if ( ! defined( 'CDT_STORE_LINK' ) ) define('CDT_STORE_LINK', "<a href=" . CDT_PLUGIN_URI . " target=_blank>" . CDT_AUTHOR_NAME . "</a>");
 
 /* translators: %s is replaced by the name of the plugin, untranslated */
 if ( ! defined( 'CDT_REGISTER_TEXT' ) ) define('CDT_REGISTER_TEXT', sprintf(__('Get a license key on %s website', CDT_TXDOM), CDT_STORE_LINK) );

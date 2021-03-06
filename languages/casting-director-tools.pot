@@ -1,27 +1,45 @@
-#, fuzzy
+# Copyright (C) 2021 Magiiic
+# This file is distributed under the same license as the Casting Director Tools plugin.
 msgid ""
 msgstr ""
-"Project-Id-Version: Casting Director Tools\n"
-"POT-Creation-Date: 2021-03-05 16:52-0400\n"
-"PO-Revision-Date: 2021-02-25 23:31-0400\n"
-"Last-Translator: Olivier van Helden <olivier@van-helden.net>\n"
-"Language-Team: magiiic\n"
-"Language: en\n"
+"Project-Id-Version: Casting Director Tools 0.6.8\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/casting-director-tools\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Generator: Poedit 2.3\n"
-"X-Poedit-Basepath: ..\n"
-"Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"X-Poedit-KeywordsList: __;_e;esc_attr_e;_n;'label' =>\n"
-"X-Poedit-SearchPath-0: .\n"
-"X-Poedit-SearchPathExcluded-0: lib\n"
+"POT-Creation-Date: 2021-03-06T11:07:05-04:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.5.0-alpha-3f4c34b\n"
+
+#. Plugin Name of the plugin
+msgid "Casting Director Tools"
+msgstr ""
+
+#. Plugin URI of the plugin
+msgid "https://magiiic.com/wordpress/casting-director-tools/"
+msgstr ""
+
+#. Description of the plugin
+msgid "Handy Tools for casting directors"
+msgstr ""
+
+#. Author of the plugin
+msgid "Magiiic"
+msgstr ""
+
+#. Author URI of the plugin
+msgid "https://magiiic.com/"
+msgstr ""
 
 #: admin/inc/export-download.php:13
 msgid "Unknown format"
 msgstr ""
 
-#: admin/inc/settings-page.php:2 admin/menus.php:39 admin/settings.php:79
+#: admin/inc/settings-page.php:2
+#: admin/menus.php:39
+#: admin/settings.php:79
 msgid "Settings"
 msgstr ""
 
@@ -42,16 +60,24 @@ msgid "or .vcf"
 msgstr ""
 
 #: admin/inc/talents-page.php:14
-#, php-format
 msgid "For automation, a licence key and a token must be defined %sin settings page%s"
 msgstr ""
 
-#: admin/menus.php:30 admin/menus.php:31
+#. translators: %s is replaced by the name of the plugin, untranslated
+#: admin/init.php:36
+msgid "Get a license key on %s website"
+msgstr ""
+
+#: admin/init.php:61
+msgid "Show/Hide License key"
+msgstr ""
+
+#: admin/menus.php:30
+#: admin/menus.php:31
 msgid "Talents"
 msgstr ""
 
 #: admin/menus.php:38
-#, php-format
 msgid "%s Settings"
 msgstr ""
 
@@ -75,7 +101,9 @@ msgstr ""
 msgid "Random string, used to authenticate passwordless exports. If changed, any existing automation must be reconfigured with the new download url."
 msgstr ""
 
-#: admin/settings.php:31 admin/settings.php:38 admin/settings.php:45
+#: admin/settings.php:31
+#: admin/settings.php:38
+#: admin/settings.php:45
 msgid "Profiles"
 msgstr ""
 
@@ -99,8 +127,11 @@ msgstr ""
 msgid "For debug purpose."
 msgstr ""
 
+#: admin/updater.php:40
+msgid "License key"
+msgstr ""
+
 #: admin/updater.php:46
-#, php-format
 msgid "Register on %s to get a license key"
 msgstr ""
 
@@ -112,7 +143,8 @@ msgstr ""
 msgid "Last Name"
 msgstr ""
 
-#: users/profile.php:157 users/profile.php:160
+#: users/profile.php:157
+#: users/profile.php:160
 msgid "Error"
 msgstr ""
 

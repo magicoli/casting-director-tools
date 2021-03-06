@@ -3,7 +3,7 @@
  * Plugin Name:     Casting Director Tools
  * Plugin URI:      https://magiiic.com/wordpress/casting-director-tools/
  * Description:     Handy Tools for casting directors
- * Author:          Olivier van Helden
+ * Author:          Magiiic
  * Author URI:      https://magiiic.com/
  * Text Domain:     casting-director-tools
  * Domain Path:     /languages
