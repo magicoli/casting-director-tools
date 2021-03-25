@@ -8,6 +8,7 @@
 * Requires PHP: master
 * License: GPLv2 or later
 * License URI: https://www.gnu.org/licenses/gpl-2.0.html
+Disclaimer: This plugin is in an early stage. Although you can get it for free if you search a little bit, buying it will fund development and help providing future features.
 
 Handy tools collection for casting directors
 
@@ -33,6 +34,10 @@ great expectations.
 No. Well, somewhat.
 
 ## Changelog
+
+### 0.6.10
+* added disclaimer
+* updated banner
 
 ### 0.6.9
 * queue wppus-hide-licence-warnings.js instead of hard coding

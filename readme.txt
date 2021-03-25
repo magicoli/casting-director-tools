@@ -35,6 +35,10 @@ No. Well, somewhat.
 
 == Changelog ==
 
+= 0.6.10 =
+* added disclaimer
+* updated banner
+
 = 0.6.9 =
 * queue wppus-hide-licence-warnings.js instead of hard coding
 
