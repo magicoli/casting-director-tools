@@ -16,7 +16,6 @@ behat.yml export-ignore
 bitbucket-pipelines.yml export-ignore
 bin export-ignore
 .circleci/config.yml export-ignore
-composer.json export-ignore
 composer.lock export-ignore
 dependencies.yml export-ignore
 Gruntfile.js export-ignore
@@ -35,10 +34,10 @@ webpack.config.js export-ignore
 wp-cli.local.yml export-ignore
 yarn.lock export-ignore
 tests export-ignore
-vendor export-ignore
 node_modules export-ignore
 *.sql export-ignore
 *.tar.gz export-ignore
 *.zip export-ignore
 sources export-ignore
 .gitattributes export-ignore
+vendor/composer/installed.json export-ignore

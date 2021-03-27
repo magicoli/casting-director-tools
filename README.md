@@ -35,6 +35,10 @@ No. Well, somewhat.
 
 ## Changelog
 
+### 0.6.11
+* added dependencies library
+* require ultimate-members plugin
+
 ### 0.6.10
 * added disclaimer
 * updated banner

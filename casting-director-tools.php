@@ -7,7 +7,7 @@
  * Author URI:      https://magiiic.com/
  * Text Domain:     casting-director-tools
  * Domain Path:     /languages
- * Version:         0.6.10
+ * Version:         0.6.11
  *
  * @package         Casting_Director_Tools
  *
