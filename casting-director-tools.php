@@ -34,7 +34,10 @@ if(is_admin()) {
   // require_once __DIR__ . '/admin/wp-dependencies.php';
 }
 
+require(plugin_dir_path(__FILE__) . '/vendor/autoload.php');
 require(plugin_dir_path(__FILE__) . '/users/profile.php');
+
+WP_Dependency_Installer::instance( __DIR__ )->run();
 
 /** Enable plugin updates, un comment "// true" line for license check **/
 require_once plugin_dir_path( __FILE__ ) . 'lib/wp-package-updater/class-wp-package-updater.php';

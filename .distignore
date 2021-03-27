@@ -15,7 +15,6 @@ behat.yml
 bitbucket-pipelines.yml
 bin
 .circleci/config.yml
-composer.json
 composer.lock
 dependencies.yml
 Gruntfile.js
@@ -34,10 +33,10 @@ webpack.config.js
 wp-cli.local.yml
 yarn.lock
 tests
-vendor
 node_modules
 *.sql
 *.tar.gz
 *.zip
 sources
 .gitattributes
+vendor/composer/installed.json
